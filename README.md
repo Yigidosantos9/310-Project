@@ -1,55 +1,130 @@
-# 310-Project
-=== SPACY NOTES ===
+<div align="center">
 
-Q1 -Main Purpose: What problem does your app solve?
-With the changing world dynamics, there is a serious decrease in the focus time of young people. It is seen that
-students, especially at this point, have lost the habit of taking notes during lectures. In order to prevent this, our
-application creates new methods of taking notes. We aim to regain these habits that students have lost by making
-it more fun and gamifying taking notes during the lesson, where students can encourage each other to study.
+# 🪐 Spacy Notes
 
-Q2 - Target Audience: Who will benefit from using your app?
-Although the main target of our project is students from all around the world, it especially includes students who
-aim for a high GPA on campus and cannot find a good motivation for daily work. The audience of the application
-is generally groups of friends and encourages people to form collective work teams.
+**A space-themed, gamified study app for students: shared notes, team tasks and Pomodoro focus sessions in one place.**
 
-Q3 -Key Features: List the main features your app will offer.
-The app will offer various features, including collective note collections, Pomodoro-based group work,
-common tasks and daily goals, a user-friendly and fun interface, increased efficiency in working with notes,
-and other functionalities as needed.
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Riverpod](https://img.shields.io/badge/Riverpod-00B4AB?style=for-the-badge)
 
-Q4 - Platform: The app will be developed using Flutter for mobile.
-The platform is going to be mobile because this app needs to be accessible from every time users need because
-they should be free to work at every time they find a leisure time. Also, flutter is used to create an app which is
-cross platform in both IOS and Android.
+<img src="docs/banner.png" alt="Spacy Notes screens" width="100%">
 
-Q5 - Data Storage: What types of data will your app store in the database?
-The database will store various types of data, including the working schedule of each user in the groups, team
-member information for all users in each group, login information for each user, notes taken by users and
-teams, information about note categories, and other relevant data as needed.
+*CS310 Mobile Application Development · Sabancı University · Spring 2025*
 
-Q6 - Unique Selling Point: What makes your app different from existing apps?
-The most important differences of our app from others are team management style, combination of task
-managing and note sharing among users. Even if there are several apps on focusing on work, note taking or
-task management, they are not suitable to form a group and manage of these loads among the group
-members.
+</div>
 
-Q7 - Challenges: What are the potential challenges in developing this app?
-Firstly, there will be complex links among pages that we use like note sharing part, group creation or task
-manager. So, we need to maintain fluency and data flow among these in a nice way.
-Also, as mentioned in previous question the app should be distinctive from others. Therefore, the logic should
-be something like a game and attractive. While people are working hard, they should feel happy to do that.
-And creation of these fun design in Flutter might be a huge challenge.
+---
 
+## About
 
-Kerem Karadeniz – 32692 
-Doğukan Bayhan – 32348 
-Furkan Yiğit Bakım – 32631 
-Saghar Yeganehparast - 33568
-Berkay Kesgin - 32636
+Students take fewer notes in class and find it harder to stay focused than they used to. Spacy Notes tries to fix that by making studying feel like a game you play with your friends.
 
-CS310 Course Project - Sabancı University
+You form a team, share notes by course, split up tasks, and run Pomodoro "missions". Every minute you study earns **StarPoints**, which you can spend in the in-app market on new planets, profile pictures and color palettes. Your profile shows how long you've worked, how many tasks you've finished and the badges you've earned.
 
+Most productivity apps cover one of these things (notes, tasks *or* focus timers) and are built for one person. Spacy Notes puts all three together and is designed around groups.
 
-// git log hatasında başka biri de bir şeyler commitlemiş olabilir çakışmamak için bunu yazın.
-git config pull.rebase false
-git pull
+## Features
+
+| | |
+|---|---|
+| 🔐 **Authentication** | Email/password sign-up and login with Firebase Auth |
+| 👨‍🚀 **Profile** | Nickname, avatar, total time worked, tasks completed, earned badges and StarPoint balance |
+| 🌕 **Pomodoro missions** | Set a work duration and start a "mission". The moon fills from new to full as you work, the astronaut's mood changes between work and "docking breaks", and your work time is saved to your profile |
+| 🚀 **Teams** | Create a team with a name, description and settings, or join one with a team code. The team page shows members, tasks and permissions |
+| ✅ **Group tasks** | Add, complete and delete shared or personal tasks for a team |
+| 📒 **Shared notes** | Notes are organized as **Group → Course (each course is a planet) → Notes**, so you only see the notes your group wrote for that course |
+| ✏️ **Note editor** | Write a note, pick its course (planet) and the team it belongs to, then save or cancel |
+| 🛒 **Market** | Spend StarPoints on planets, profile pictures and color palettes |
+
+## Screenshots
+
+> The screens below are from the Figma design the app was built from.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/splash.png" width="200"><br><sub>Splash</sub></td>
+    <td align="center"><img src="docs/screenshots/login.png" width="200"><br><sub>Log in</sub></td>
+    <td align="center"><img src="docs/screenshots/signup.png" width="200"><br><sub>Sign up</sub></td>
+    <td align="center"><img src="docs/screenshots/profile.png" width="200"><br><sub>Profile</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/pomodoro-running.png" width="200"><br><sub>Pomodoro: running</sub></td>
+    <td align="center"><img src="docs/screenshots/pomodoro-progress.png" width="200"><br><sub>Pomodoro: moon filling up</sub></td>
+    <td align="center"><img src="docs/screenshots/teams.png" width="200"><br><sub>My teams</sub></td>
+    <td align="center"><img src="docs/screenshots/group-tasks.png" width="200"><br><sub>Group tasks</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/create-team.png" width="200"><br><sub>Create team</sub></td>
+    <td align="center"><img src="docs/screenshots/join-team.png" width="200"><br><sub>Join team</sub></td>
+    <td align="center"><img src="docs/screenshots/groups.png" width="200"><br><sub>Select group</sub></td>
+    <td align="center"><img src="docs/screenshots/courses.png" width="200"><br><sub>Courses as planets</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/notes.png" width="200"><br><sub>Notes</sub></td>
+    <td align="center"><img src="docs/screenshots/new-note.png" width="200"><br><sub>New note</sub></td>
+    <td align="center"><img src="docs/screenshots/new-note-course-picker.png" width="200"><br><sub>Picking a course</sub></td>
+    <td align="center"><img src="docs/screenshots/team-detail.png" width="200"><br><sub>Team details</sub></td>
+  </tr>
+</table>
+
+## How the app fits together
+
+```
+Splash → Login / Sign up → Profile (home)
+                              ├── 📄 Notes:    Groups → Courses (planets) → Notes → Note
+                              ├── ➕ New note
+                              ├── 🕒 Pomodoro
+                              ├── Teams → Team details → Group tasks
+                              │        ├── Join team
+                              │        └── Create team
+                              └── Market
+```
+
+## Tech stack
+
+- **Flutter / Dart** for one codebase on Android and iOS (it also builds for web and desktop)
+- **Firebase Authentication** for accounts
+- **Cloud Firestore** for users, teams, tasks, courses and notes
+- **Riverpod** for state management, including the Pomodoro session and the market
+- **flutter_svg** for the moon phases and badges, and a custom pixel-style font (Jersey 25)
+
+## Project structure
+
+```
+spacy_notes/
+├── lib/
+│   ├── main.dart              # Firebase init, theme, routes
+│   ├── screens/               # One file per page (profile, pomodoro, teams, notes, market…)
+│   ├── providers/             # Riverpod providers and Firestore services
+│   │   └── market_providers/  # Market data and purchases
+│   ├── models/                # User, Team, Task, Course, Note
+│   ├── CustomWidgets/         # App bar, team card, text and menu widgets
+│   ├── widgets/market_widgets/
+│   └── core/constants/        # Color palette
+└── assets/                    # Logo, astronaut, moon phases, badges, font
+```
+
+## Getting started
+
+You need the [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart 3.7 or newer) and an emulator or device.
+
+```bash
+git clone https://github.com/BerkayKsgn/Spacy_Notes.git
+cd Spacy_Notes/spacy_notes
+flutter pub get
+flutter run
+```
+
+The repo already includes the Firebase config for the course project. To use your own backend, create a Firebase project, enable Email/Password sign-in and Firestore, and regenerate the config with `flutterfire configure`.
+
+## Team
+
+Built by Group 5 for CS310 at Sabancı University:
+
+- Kerem Karadeniz
+- Doğukan Bayhan
+- Furkan Yiğit Bakım
+- Saghar Yeganehparast
+- Berkay Kesgin
